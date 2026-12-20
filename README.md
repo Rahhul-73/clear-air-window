@@ -1,16 +1,31 @@
-# React + Vite
+# 🏏 Clear Air Window — Winter Smog Practice Intelligence
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> Built for **Winter Hacks | Bharat Builds Tour** on AWS.
 
-Currently, two official plugins are available:
+**Live App:** https://clear-air-window-lc5cba.amplifyapp.com  
+**Live API:** https://zlqe127h8k.execute-api.us-east-1.amazonaws.com/default/get-aqi-recommendation  
+**Region:** `us-east-1` (N. Virginia)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🧩 The Problem & The Hard Part
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+A campus cricket captain needs to pick a safe practice ground and time during winter smog.
 
-## Expanding the Oxlint configuration
+**The hard part:** making a useful comparison when:
+- **Ground A** has an air-quality station right next door (fresh data), and
+- **Ground B** only has a distant city station whose last reading is hours old.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Raw AQI alone is misleading. A stale, far-away reading of `95` can be riskier than a fresh nearby reading of `118` because the true pollution level is uncertain.
+
+---
+
+## 💡 Our Solution: Uncertainty Bands + Confidence Score
+
+Instead of comparing raw AQI numbers, Clear Air Window computes **risk-adjusted confidence scores** and **uncertainty ranges**.
+
+### Formulas
+
+**Confidence Score** *(lower is better)*:
+```text
+Score = (0.5 × Effective AQI) + (10 × AgeHours) + (5 × DistanceKm)
