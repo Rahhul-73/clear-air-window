@@ -2,7 +2,7 @@
 
 > Built for **Winter Hacks | Bharat Builds Tour** on AWS.
 
-**Live App:** https://clear-air-window-lc5cba.amplifyapp.com  
+**Live App:** https://clear-air-window-lc5cba.amplify.app.com  
 **Live API:** https://zlqe127h8k.execute-api.us-east-1.amazonaws.com/default/get-aqi-recommendation  
 **Region:** `us-east-1` (N. Virginia)
 
