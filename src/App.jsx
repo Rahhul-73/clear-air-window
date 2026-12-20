@@ -152,6 +152,7 @@ export default function App() {
           }))
           setLiveGrounds(mapped)
           setLiveStatus('live')
+          setScenarioKey('live')
         }
       })
       .catch(() => {})
@@ -167,7 +168,6 @@ export default function App() {
   const winner = evaluated[0]
   const runner = evaluated[1]
   const winMeta = aqiMeta(winner.aqi)
-  const runMeta = aqiMeta(runner.aqi)
 
   const scenarioButtons = [
     ...(liveGrounds ? [['live', 'Live AWS Telemetry']] : []),
@@ -191,7 +191,6 @@ export default function App() {
       <div className="smog" />
 
       <div className="shell">
-        {/* Topbar */}
         <header className="topbar">
           <div className="brand">
             <div className="brand-icon">🏏</div>
@@ -206,7 +205,6 @@ export default function App() {
           </div>
         </header>
 
-        {/* Hero */}
         <section className="hero">
           <div className="hero-main">
             <span className="eyebrow">✅ RECOMMENDED PRACTICE WINDOW</span>
@@ -239,7 +237,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Time slots */}
         <section className="section">
           <div className="section-head">
             <h3>Practice Time Slot</h3>
@@ -264,7 +261,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Uncertainty chart — the hard part */}
         <section className="unc-panel">
           <div className="section-head">
             <h3>📊 Why the raw AQI lies — Uncertainty Bands</h3>
@@ -272,13 +268,12 @@ export default function App() {
           </div>
           <UncertaintyChart grounds={evaluated} />
           <p className="unc-note">
-            {runner.aqi < winner.aqi
+            {runner.aqi <= winner.aqi
               ? `${runner.short} looks cleaner (${runner.aqi} vs ${winner.aqi}), but its ±${runner.unc}% band reaches ${runner.aqiHigh} — riskier than ${winner.short}'s upper bound of ${winner.aqiHigh}.`
               : `${winner.short} wins on both raw AQI and tighter uncertainty band.`}
           </p>
         </section>
 
-        {/* Ground cards */}
         <section className="section">
           <div className="section-head">
             <h3>Ground Telemetry Comparison</h3>
@@ -351,7 +346,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Coach brief */}
         <section className="coach">
           <div className="coach-title">🧠 Coach’s Brief</div>
           <p className="coach-text">{brief}</p>
@@ -360,7 +354,6 @@ export default function App() {
           </ul>
         </section>
 
-        {/* Scenario switcher */}
         <section className="scenario-panel">
           <div className="section-head">
             <h3>🧪 Demo the Hard Part — Live Sensor Scenarios</h3>
@@ -379,12 +372,7 @@ export default function App() {
           </div>
         </section>
 
-        <footer className="arch-strip">
-          <span>⚡ EventBridge (15m)</span><span>→</span>
-          <span>λ Lambda Ingest + Score</span><span>→</span>
-          <span>🗄️ DynamoDB Readings</span><span>→</span>
-          <span>🚀 AWS Amplify UI</span>
-        </footer>
+        
       </div>
     </div>
   )
